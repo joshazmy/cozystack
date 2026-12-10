@@ -181,6 +181,7 @@ spec:
           resources:
             {{- if not (kindIs "map" .Values.resources) }}{{- fail (printf "resources: expected a map, got %s" (kindOf .Values.resources)) }}{{- end }}
             {{- range $key := list "limits" "requests" }}{{- $value := index $.Values.resources $key }}{{- if not (or (kindIs "invalid" $value) (kindIs "map" $value)) }}{{- fail (printf "resources.%s: expected a map, got %s" $key (kindOf $value)) }}{{- end }}{{- end }}
+            {{- range $key := list "limits" "requests" }}{{- $memory := dig $key "memory" "" $.Values.resources }}{{- if not (or (kindIs "invalid" $memory) (kindIs "string" $memory) (kindIs "int" $memory) (kindIs "int64" $memory) (kindIs "float64" $memory)) }}{{- fail (printf "resources.%s.memory: expected a quantity, got %s" $key (kindOf $memory)) }}{{- end }}{{- if regexMatch "^(0+(\\.0*)?|\\.0+)([eE][+-]?[0-9]+|[KMGTPE]i|[mkMGTPE])?$" (toString $memory) }}{{- fail (printf "resources.%s.memory must be above zero, got %q" $key (toString $memory)) }}{{- end }}{{- end }}
             {{- if not (dig "limits" "memory" "" .Values.resources) }}{{- fail "resources.limits.memory must be set: without it the pod cgroup has no memory.max and the Talos OOM handler may evict multus on any node" }}{{- end }}
             {{- if not (dig "requests" "memory" "" .Values.resources) }}{{- fail "resources.requests.memory must be set: without it the request defaults to the limit and a node with less allocatable memory is left without multus" }}{{- end }}
             {{- toYaml .Values.resources | nindent 12 }}
