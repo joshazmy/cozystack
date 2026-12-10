@@ -20,9 +20,10 @@
       ]
     },
     "replicationFactor": {
-      "description": "Replication factor: number of replicas for each volume in the SeaweedFS cluster.",
+      "description": "Replication factor: number of replicas for each volume in the SeaweedFS cluster. At most 10, because SeaweedFS stores the number of extra copies as a single digit of its replica placement.",
       "type": "integer",
-      "default": 2
+      "default": 2,
+      "maximum": 10
     },
     "db": {
       "description": "Database configuration.",

@@ -1,0 +1,39 @@
+suite: seaweedfs replicationFactor stays within a three-digit replica placement
+
+# defaultReplicaPlacement is three digits, and the chart writes
+# replicationFactor - 1 into one of them. At 11 the render gives "0010", which
+# the SeaweedFS master parses as "001" without an error: two copies instead of
+# eleven. The schema bound refuses the value before anything renders.
+
+templates:
+  - templates/seaweedfs.yaml
+
+release:
+  name: seaweedfs
+  namespace: tenant-root
+
+tests:
+  - it: renders a single-digit placement at the largest factor (Simple)
+    set: &platform
+      _namespace:
+        host: example.org
+        ingress: tenant-root
+      _cluster:
+        issuer-name: letsencrypt-prod
+        solver: http01
+      replicationFactor: 10
+    documentSelector:
+      path: metadata.name
+      value: seaweedfs-system
+    asserts:
+      - equal:
+          path: spec.values.seaweedfs.filer.defaultReplicaPlacement
+          value: "009"
+
+  - it: refuses a factor that needs a second digit
+    set:
+      <<: *platform
+      replicationFactor: 11
+    asserts:
+      - failedTemplate:
+          errorPattern: 'replicationFactor.*(maximum|less than or equal to 10)'

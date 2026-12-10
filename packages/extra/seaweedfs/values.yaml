@@ -15,7 +15,8 @@ host: ""
 ## @param {Topology} topology="Simple" - The topology of the SeaweedFS cluster.
 topology: Simple
 
-## @param {int} replicationFactor - Replication factor: number of replicas for each volume in the SeaweedFS cluster.
+## @param {int} replicationFactor - Replication factor: number of replicas for each volume in the SeaweedFS cluster. At most 10, because SeaweedFS stores the number of extra copies as a single digit of its replica placement.
+## @maximum 10
 replicationFactor: 2
 
 ##

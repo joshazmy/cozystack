@@ -4,11 +4,11 @@
 
 ### Common parameters
 
-| Name                | Description                                                                                        | Type     | Value    |
-| ------------------- | -------------------------------------------------------------------------------------------------- | -------- | -------- |
-| `host`              | The hostname used to access SeaweedFS externally (defaults to 's3' subdomain for the tenant host). | `string` | `""`     |
-| `topology`          | The topology of the SeaweedFS cluster.                                                             | `string` | `Simple` |
-| `replicationFactor` | Replication factor: number of replicas for each volume in the SeaweedFS cluster.                   | `int`    | `2`      |
+| Name                | Description                                                                                                                                                                                  | Type     | Value    |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- |
+| `host`              | The hostname used to access SeaweedFS externally (defaults to 's3' subdomain for the tenant host).                                                                                           | `string` | `""`     |
+| `topology`          | The topology of the SeaweedFS cluster.                                                                                                                                                       | `string` | `Simple` |
+| `replicationFactor` | Replication factor: number of replicas for each volume in the SeaweedFS cluster. At most 10, because SeaweedFS stores the number of extra copies as a single digit of its replica placement. | `int`    | `2`      |
 
 
 ### SeaweedFS Components Configuration
